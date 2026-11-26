@@ -37,7 +37,13 @@ docker-compose up -d --build
 Document common problems and their solutions.
 ### Gits how to run docker compose file and verify if the container running properly [docker command](https://gist.github.com/Dhia-NAfti/0e31e50a254e59effc7d643b17734171)
 
-
+## 7. Implementing Jenkins For Pipline 
+### 1. Configuring Jenkins on your EC2 Instance 
+- Installation
+- Password Configuration
+### 2. Set up your Initial Pipeline
+- Staging
+- Testing
 ## 7. Future Improvements
 
 - Backend API
