@@ -2,7 +2,6 @@
 services:
   web:
     image: nginx:alpine
-    container_name: tunisian-chef-demo-web
     ports:
       - "8081:80"
     volumes:

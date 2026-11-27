@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -6,6 +5,12 @@ pipeline {
         timestamps()
         timeout(time: 15, unit: 'MINUTES')
         disableConcurrentBuilds()
+    }
+
+    environment {
+        APP_HOST = '127.0.0.1'
+        APP_PORT = '8081'
+        CONTAINER_NAME = 'tunisian-chef-demo-web'
     }
 
     stages {
@@ -53,7 +58,10 @@ pipeline {
                 echo 'Deploying Tunisian Chef Platform...'
 
                 sh '''
-                    docker compose up -d --remove-orphans
+                    set -eu
+
+                    docker rm -f "${CONTAINER_NAME}" 2>/dev/null || true
+                    docker compose up -d --force-recreate --remove-orphans
                 '''
             }
         }
@@ -68,7 +76,7 @@ pipeline {
                     docker compose ps
 
                     for i in $(seq 1 15); do
-                        if curl -fsS http://127.0.0.1:8081/ > /dev/null; then
+                        if curl -fsS "http://${APP_HOST}:${APP_PORT}/" > /dev/null; then
                             echo "SUCCESS: Application is responding!"
                             exit 0
                         fi
@@ -97,4 +105,3 @@ pipeline {
         }
     }
 }
-
